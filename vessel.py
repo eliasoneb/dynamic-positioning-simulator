@@ -13,6 +13,7 @@ class Vessel:
         self.d_u = d_u
         self.d_v = d_v
         self.d_r = d_r
+        
 
     def acceleration(self, Fx, Fy, Mz):
         u_dot = (Fx-self.d_u*self.u)/self.mass

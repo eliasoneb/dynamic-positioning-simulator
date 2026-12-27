@@ -1,4 +1,5 @@
 from vessel import Vessel
+from controller import PController
 import matplotlib.pyplot as plt
 
 ship = Vessel(
@@ -10,16 +11,21 @@ ship = Vessel(
 )
 
 dt = 0.1
-hastighet = []
+posisjon = []
 tid = []
 
+controller = PController(K_p=1000)
+x_ref = 10
+
 for i in range(1000):
-    ship.update(10000, 0, 0, dt)
-    hastighet.append(ship.u)
+    F_x = controller.compute(x_ref, ship.x)
+    ship.update(F_x, 0, 0, dt)
+    posisjon.append(ship.x)
     tid.append((i+1)*dt)
+plt.ylabel("Surge position [m]")
+plt.title("Position Control with P Controller")
+plt.plot(tid, posisjon)
 plt.xlabel("Time [s]")
-plt.ylabel("Surge velocity [m/s]")
-plt.title("Vessel Surge Step Response")
 plt.grid()
-plt.plot(tid, hastighet)
+plt.axhline(y=x_ref, color="red", linestyle="--")
 plt.show()
